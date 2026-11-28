@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 1,
+  "id": "com.fabula.boards",
+  "version": "1.2.0",
+  "name": "Fabula",
+  "summary": "Explain anything out loud; Fabula listens and draws it live as a storyboard, sticky board or worked steps.",
+  "description": "Say **\"Fabula, let me explain…\"** and talk through a movie, a business problem, a maths question, a plan or your goals. Fabula picks the right board (storyboard, problem map, worked steps, process flow or vision board), sketches it live in your browser at http://localhost:3000, and pins questions about what you skipped.\n\nKeep the Fabula app running (`npm start` in the fabula folder).",
+  "categories": [
+    "productivity",
+    "education",
+    "visual thinking"
+  ],
+  "publisher": {
+    "id": "pub_fabula",
+    "name": "Fabula team"
+  },
+  "runtime": {
+    "kind": "local-mcp",
+    "command": "C:\\Program Files\\nodejs\\node.exe",
+    "args": [
+      "server.mjs"
+    ]
+  },
+  "permissions": [
+    {
+      "kind": "network",
+      "domains": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    {
+      "kind": "transcript",
+      "scope": "agent"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "FABULA_URL",
+      "title": "Fabula app address",
+      "description": "Where the Fabula web app is running. Leave as is unless you changed the port.",
+      "type": "text",
+      "default": "http://localhost:3000",
+      "placeholder": "http://localhost:3000"
+    }
+  ],
+  "asr": {
+    "vocabulary": [
+      "Fabula",
+      "storyboard",
+      "vision board",
+      "problem map",
+      "sticky note",
+      "Fabula, tell a story",
+      "scene",
+      "next scene"
+    ]
+  },
+  "intents": [
+    {
+      "name": "read_board",
+      "tool": "get_board",
+      "description": "Read out or summarize what is on the current Fabula board. Use for 'what's on my board', 'summarize my board', 'what am I missing'.",
+      "utterances": {
+        "en": [
+          "What's on my Fabula board",
+          "Summarize my board",
+          "What am I missing on my board"
+        ]
+      },
+      "response": {
+        "en": "Here's your board."
+      }
+    }
+  ],
+  "tools": [
+    {
+      "name": "start_board",
+      "title": "Fabula: start a visual story or board",
+      "description": "Fabula is the user's visual storytelling app, open in their browser: it draws what they say as pictures. ALWAYS use it (don't just chat back) when the user says 'let me tell you a story', 'here's a story', 'once upon a time', describes something that happened to them, retells a movie or book, or asks to visualize/draw/storyboard anything; they don't have to say 'Fabula'. Call this first, then add_panel for each scene right away, in the same turn, from what they already said. Choose type: storyboard (any story, anecdote, movie, book or sequence of events; each scene gets a picture), map (business or real-life problem with causes/effects/fixes), steps (maths or worked problem), flow (process, plan, workflow), vision (collage of pictures for goals, dreams, moods).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Short title, e.g. 'Inception in 6 frames' or 'Why our café loses customers'"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "storyboard",
+              "map",
+              "steps",
+              "flow",
+              "vision"
+            ],
+            "description": "Board kind: storyboard (story/movie), map (problem with causes/effects/fixes), steps (maths/worked problem), flow (process/plan), vision (vision board of pictures)"
+          },
+          "summary": {
+            "description": "One-sentence summary of what the user is explaining",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "type"
+        ]
+      }
+    },
+    {
+      "name": "add_panel",
+      "title": "Fabula: add a story scene",
+      "description": "Add the next scene (with a picture) to the user's Fabula storyboard, in story order. Use it for every part of a story the user tells, including follow-ups like 'and then…' or 'next…' in later turns, without asking first and without the user saying 'Fabula'. Split what they said into scenes: one call per moment, place or time. Write the caption as a clear, vivid narration line (retell it well even if the user said it messily). Use points + layout 'steps' when the scene is a sequence. After adding, reply in a few words (e.g. 'Drawn. What happened next?').",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "2-5 word scene title"
+          },
+          "caption": {
+            "type": "string",
+            "description": "One sentence describing what happens"
+          },
+          "emoji": {
+            "description": "One emoji that visualizes the scene",
+            "type": "string"
+          },
+          "characters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Names of the characters in this scene"
+          },
+          "mood": {
+            "type": "string",
+            "enum": [
+              "calm",
+              "tense",
+              "happy",
+              "sad",
+              "dark",
+              "epic"
+            ],
+            "description": "Overall feeling of the scene"
+          },
+          "picture": {
+            "description": "2-4 concrete words to search a photo for this scene, e.g. 'balcony night moon'",
+            "type": "string"
+          },
+          "points": {
+            "type": "array",
+            "maxItems": 3,
+            "description": "Up to 3 short steps shown side by side with their own pictures, when the user describes a sequence (first… then… finally…). Each is 3-8 words.",
+            "items": {
+              "type": "string",
+              "description": "One step, 3-8 words"
+            }
+          },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "title",
+              "steps",
+              "picture"
+            ],
+            "description": "title = opening/section card, steps = sequence with points, picture = one big moment (default)"
+          }
+        },
+        "required": [
+          "title",
+          "caption"
+        ]
+      }
+    },
+    {
+      "name": "add_picture",
+      "title": "Add a picture to the vision board",
+      "description": "Add one picture (found on the internet) to a vision board. Use one picture per goal, dream, feeling or story moment the user describes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "caption": {
+            "type": "string",
+            "description": "2-6 word handwritten caption, e.g. 'Run the Toronto marathon'"
+          },
+          "search": {
+            "description": "2-4 concrete words to search a photo, e.g. 'marathon runners city'. Leave out to search the caption.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "caption"
+        ]
+      }
+    },
+    {
+      "name": "redraw_picture",
+      "title": "Change a picture",
+      "description": "Swap the picture on a storyboard panel or vision board picture for a different one, optionally with new search words.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "description": "Title or caption of the panel/picture to change"
+          },
+          "search": {
+            "description": "New 2-4 search words; leave out to get a different picture for the same idea",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref"
+        ]
+      }
+    },
+    {
+      "name": "add_node",
+      "title": "Add idea to problem map",
+      "description": "Add a box to a problem map. role: problem (the core problem), cause, effect, fix (possible solution), actor (person/group), idea.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "2-6 word label"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "problem",
+              "cause",
+              "effect",
+              "fix",
+              "actor",
+              "idea"
+            ],
+            "description": "Role"
+          },
+          "detail": {
+            "description": "Optional short supporting detail, numbers, evidence",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "role"
+        ]
+      }
+    },
+    {
+      "name": "connect",
+      "title": "Draw an arrow",
+      "description": "Draw an arrow between two things already on the board (match by their labels), e.g. a cause leading to the problem.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "description": "Label of the starting box"
+          },
+          "to": {
+            "type": "string",
+            "description": "Label of the ending box"
+          },
+          "label": {
+            "description": "Optional 1-3 word arrow label, e.g. 'causes', 'blocks'",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ]
+      }
+    },
+    {
+      "name": "add_step",
+      "title": "Add a solution step",
+      "description": "Add the next step of a worked problem (maths, physics, logic). Put equations in `math`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "What this step does, e.g. 'Combine the speeds'"
+          },
+          "math": {
+            "description": "Equation or working in plain notation, e.g. '6CO_2 + 6H_2O -> C_6H_12O_6 + 6O_2' or 'x^2 + 2x = 8' (^ = superscript, _ = subscript)",
+            "type": "string"
+          },
+          "explanation": {
+            "description": "One plain-language sentence explaining why",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "set_answer",
+      "title": "Show the final answer",
+      "description": "Show the final answer of a worked problem in a highlighted box.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "string",
+            "description": "The final answer, e.g. '2 hours'"
+          }
+        },
+        "required": [
+          "answer"
+        ]
+      }
+    },
+    {
+      "name": "add_stage",
+      "title": "Add a process stage",
+      "description": "Add the next stage of a process/plan flow. Stages are automatically connected in order.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "2-5 word stage name"
+          },
+          "detail": {
+            "description": "Timing or detail, e.g. 'Week 2'",
+            "type": "string"
+          },
+          "owner": {
+            "description": "Who is responsible",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label"
+        ]
+      }
+    },
+    {
+      "name": "flag_gap",
+      "title": "Flag something missing",
+      "description": "Flag a gap in the user's explanation: a missing cause, skipped maths step, unclear motive, contradiction, or hidden assumption. Phrase it as a short question.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Short question, e.g. 'Why does the Friar's letter never arrive?'"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "resolve_gap",
+      "title": "Resolve a gap",
+      "description": "Mark a previously flagged gap as answered once the user explains it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "description": "Words from the gap's text"
+          }
+        },
+        "required": [
+          "ref"
+        ]
+      }
+    },
+    {
+      "name": "get_board",
+      "title": "Read the current board",
+      "description": "Read everything on the current board as text. Use it to summarize, answer questions about the board, or find what's missing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "set_summary",
+      "title": "Update board summary",
+      "description": "Write or rewrite the one-to-two sentence summary shown under the board title.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "string",
+            "description": "One or two sentence summary of the board"
+          }
+        },
+        "required": [
+          "summary"
+        ]
+      }
+    },
+    {
+      "name": "switch_board",
+      "title": "Switch board",
+      "description": "Go back to an earlier board by (part of) its title.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "description": "Title (or part of it) of the board to open"
+          }
+        },
+        "required": [
+          "ref"
+        ]
+      }
+    },
+    {
+      "name": "remove_item",
+      "title": "Remove something",
+      "description": "Remove a panel, box, step or stage from the board by its label. Use 'undo' semantics if the user says 'remove the last one' by passing the last label.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "description": "Label (or part of it) of the thing to remove"
+          }
+        },
+        "required": [
+          "ref"
+        ]
+      }
+    }
+  ],
+  "hooks": {
+    "transcript": {}
+  }
+}

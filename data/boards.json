@@ -1,0 +1,101 @@
+{
+  "boards": [
+    {
+      "id": "nhf5cn6r",
+      "title": "A Friend on a Dog Walk",
+      "type": "storyboard",
+      "items": [
+        {
+          "id": "4fgf580a",
+          "kind": "panel",
+          "createdAt": 1795897067714,
+          "title": "Walking My Dog",
+          "caption": "Once upon a time, I was out walking my dog.",
+          "characters": [
+            "Fran",
+            "Dog"
+          ],
+          "mood": "calm",
+          "layout": "picture",
+          "image": {
+            "status": "ready",
+            "prompt": "Scene from \"A Friend on a Dog Walk\": Walking My Dog. Once upon a time, I was out walking my dog. Characters: Fran, Dog. Mood: calm.",
+            "search": "person walking dog",
+            "style": "cartoons",
+            "url": "https://api.iconify.design/openmoji/person.svg",
+            "source": "iconify",
+            "credit": "OpenMoji"
+          }
+        },
+        {
+          "id": "uh9p6saz",
+          "kind": "panel",
+          "createdAt": 1795897069347,
+          "title": "Seeing My Friend",
+          "caption": "While walking my dog, I spotted my friend.",
+          "characters": [
+            "Fran",
+            "Dog",
+            "Friend"
+          ],
+          "layout": "picture",
+          "image": {
+            "status": "ready",
+            "prompt": "Scene from \"A Friend on a Dog Walk\": Seeing My Friend. While walking my dog, I spotted my friend. Characters: Fran, Dog, Friend.",
+            "search": "friends meeting dog walk",
+            "style": "cartoons",
+            "url": "https://api.iconify.design/openmoji/dog.svg",
+            "source": "iconify",
+            "credit": "OpenMoji"
+          }
+        }
+      ],
+      "links": [],
+      "gaps": [],
+      "style": "cartoons",
+      "equations": "drawn",
+      "pickedByUser": true,
+      "autoKind": false,
+      "updatedAt": 1795897498527,
+      "summary": "While walking their dog, Fran saw a friend.",
+      "ink": [
+        {
+          "id": "xkipqrel",
+          "color": "#1f3b73",
+          "width": 3,
+          "highlighter": false,
+          "points": [
+            494,
+            336.3
+          ]
+        }
+      ]
+    }
+  ],
+  "activeId": null,
+  "settings": {
+    "engine": "voiceos",
+    "pictureStyle": "cartoons",
+    "equations": "drawn",
+    "autoConnect": true,
+    "newSceneOnPause": true,
+    "newSceneOnNext": true,
+    "appLanguage": "en",
+    "speakLanguage": "auto",
+    "interpret": false,
+    "targets": [
+      "en",
+      "fr",
+      "pt",
+      "zh"
+    ],
+    "captionsOnBoard": true,
+    "spokenVoice": false,
+    "translatePictures": false,
+    "showOriginal": true,
+    "saveTranscripts": false,
+    "askOtherSpeakers": true,
+    "reduceMotion": false,
+    "largeCaptions": false
+  }
+}

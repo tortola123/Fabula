@@ -1,0 +1,28 @@
+// Languages Fabula can interpret into (MyMemory codes). Add more freely.
+export const LANGUAGES: { code: string; name: string; native: string; tts: string }[] = [
+  { code: "en", name: "English", native: "English", tts: "en-US" },
+  { code: "fr", name: "French", native: "Français", tts: "fr-FR" },
+  { code: "es", name: "Spanish", native: "Español", tts: "es-ES" },
+  { code: "pt", name: "Portuguese", native: "Português", tts: "pt-BR" },
+  { code: "zh", name: "Chinese", native: "中文", tts: "zh-CN" },
+  { code: "hi", name: "Hindi", native: "हिन्दी", tts: "hi-IN" },
+  { code: "pa", name: "Punjabi", native: "ਪੰਜਾਬੀ", tts: "pa-IN" },
+  { code: "ar", name: "Arabic", native: "العربية", tts: "ar-SA" },
+  { code: "tl", name: "Tagalog", native: "Tagalog", tts: "fil-PH" },
+  { code: "de", name: "German", native: "Deutsch", tts: "de-DE" },
+  { code: "it", name: "Italian", native: "Italiano", tts: "it-IT" },
+  { code: "ja", name: "Japanese", native: "日本語", tts: "ja-JP" },
+  { code: "ko", name: "Korean", native: "한국어", tts: "ko-KR" },
+  { code: "ru", name: "Russian", native: "Русский", tts: "ru-RU" },
+  { code: "uk", name: "Ukrainian", native: "Українська", tts: "uk-UA" },
+  { code: "vi", name: "Vietnamese", native: "Tiếng Việt", tts: "vi-VN" },
+  { code: "ur", name: "Urdu", native: "اردو", tts: "ur-PK" },
+  { code: "ta", name: "Tamil", native: "தமிழ்", tts: "ta-IN" },
+  { code: "bn", name: "Bengali", native: "বাংলা", tts: "bn-IN" },
+  { code: "fa", name: "Persian", native: "فارسی", tts: "fa-IR" },
+  { code: "tr", name: "Turkish", native: "Türkçe", tts: "tr-TR" },
+  { code: "pl", name: "Polish", native: "Polski", tts: "pl-PL" },
+  { code: "nl", name: "Dutch", native: "Nederlands", tts: "nl-NL" },
+  { code: "so", name: "Somali", native: "Soomaali", tts: "so-SO" },
+];
+export const langInfo = (code: string) => LANGUAGES.find((l) => l.code === code) ?? { code, name: code, native: code, tts: code };
